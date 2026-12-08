@@ -1,0 +1,23 @@
+vars: {d2-config: {theme: 4; layout-engine: elk}}
+direction: right
+title: inbox-watch · many inboxes → one checklist {near: top-center; shape: text; style: {font-size: 28; bold: true}}
+
+inboxes: Inboxes {
+  g: Gmail\n(historyId)
+  o: Outlook.com / Hotmail\n(Graph delta)
+  m: Microsoft 365\n(Graph delta)
+  y: Yahoo / any IMAP\n(UID)
+}
+collector: Collector (scheduled) {
+  rules: Rules + priority
+  dedup: De-dup key + Message-ID
+  ckpt: Per-account checkpoints
+}
+ledger: Inbox ledger\n(Google Sheet) {shape: cylinder}
+ai: AI reviewer\n(reads the ledger only)
+check: Checklist\nP1–P4 + Sources {shape: page}
+you: You approve {shape: person}
+secrets: Secrets stay in\nGitHub Secrets {shape: cloud; style.stroke-dash: 4}
+
+inboxes -> collector -> ledger -> ai -> check -> you
+secrets -> collector {style.stroke-dash: 4}

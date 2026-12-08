@@ -1,0 +1,31 @@
+vars: {d2-config: {theme: 4; layout-engine: elk}}
+direction: right
+title: mail2crm · Export → Transform → Import {near: top-center; shape: text; style: {font-size: 28; bold: true}}
+
+sources: Sources (read-only) {
+  o365: Outlook / Microsoft 365
+  gmail: Gmail
+  imap: Any IMAP inbox
+  files: ".eml / .mbox / .pst"
+  sp: SharePoint / OneDrive
+}
+archive: Archive {
+  shape: cylinder
+  label: "Archive\nde-duplicated · incremental"
+}
+transform: Transform {
+  rules: Rules engine\nsignatures · domains · deal signals
+  ai: AI enrichment (optional)\nquote-verified {style.stroke-dash: 4}
+  review: Review queue\nreview.csv · validation.json
+  rules -> review
+  ai -> review
+}
+gate: Human approval\n(SHA-256 receipt) {shape: diamond}
+crm: CRM import files {
+  hs: HubSpot
+  ghl: GoHighLevel
+  sf: Salesforce
+  gen: Generic CSV
+}
+sources -> archive -> transform.rules
+transform.review -> gate -> crm

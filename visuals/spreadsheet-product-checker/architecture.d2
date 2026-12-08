@@ -1,0 +1,28 @@
+vars: {d2-config: {theme: 4; layout-engine: elk}}
+direction: right
+title: Spreadsheet Product Checker · infer, confirm, check {near: top-center; shape: text; style: {font-size: 28; bold: true}}
+
+sheet: Company spreadsheet\nGoogle Sheets / Excel {shape: page}
+profiler: Profiler {
+  id: Find ID column
+  types: Infer types (90% rule)
+  roles: Infer roles\n(mfg vs expiry date…)
+  id -> types -> roles
+}
+confirm: Quick Y/N\nconfirmation {shape: diamond}
+cfg: Saved company config {shape: cylinder}
+checks: Checks engine {
+  a: IDs
+  b: Dates
+  c: Cost outliers
+  d: Name / supplier variants
+}
+duck: DuckDB analytics
+app: Streamlit app\nSetup · Checks · Analytics {style.fill: "#fef3c7"}
+score: Answer key\nprecision 1.000 · recall 0.970 {shape: page; style.stroke-dash: 4}
+
+sheet -> profiler: read-only
+profiler -> confirm -> cfg
+cfg -> checks -> app
+cfg -> duck -> app
+score -> checks {style.stroke-dash: 4}

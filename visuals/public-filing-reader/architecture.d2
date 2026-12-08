@@ -1,0 +1,31 @@
+vars: {d2-config: {theme: 4; layout-engine: elk}}
+direction: right
+title: Public Filing Reader · daily pipeline {near: top-center; shape: text; style: {font-size: 28; bold: true}}
+
+sec: SEC EDGAR {
+  idx: Daily index
+  docs: "Form D · 8-K · S-4 · DEFM14A"
+}
+gha: GitHub Actions (daily cron) {
+  fetch: Rate-limited fetch\n(SEC User-Agent)
+  route: Route by form type {shape: diamond}
+  parser: Deterministic parser\n(Form D, XBRL)
+  llm: LLM extractor\n(must quote source)
+  rules: Hit / skip rules\n(methodology)
+  fetch -> route
+  route -> parser: structured
+  route -> llm: narrative
+  parser -> rules
+  llm -> rules
+}
+db: PostgreSQL (Neon) {
+  shape: cylinder
+}
+labels: Hand-labeled set {shape: page}
+ui: Streamlit dashboard {shape: rectangle; style.fill: "#fef3c7"}
+
+sec.idx -> gha.fetch
+sec.docs -> gha.fetch
+gha.rules -> db: transactions + sources
+labels -> gha.rules: precision / recall {style.stroke-dash: 4}
+db -> ui

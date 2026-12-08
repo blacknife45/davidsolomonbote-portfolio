@@ -1,0 +1,17 @@
+{
+  "accounts": {
+    "gmail-main": {
+      "last_success_utc": "2026-12-08T10:51:30Z",
+      "marker": 1
+    },
+    "hotmail": {
+      "last_success_utc": "2026-12-08T10:51:30Z",
+      "marker": 1
+    },
+    "yahoo": {
+      "last_success_utc": "2026-12-08T10:51:30Z",
+      "marker": 1
+    }
+  },
+  "version": 1
+}
